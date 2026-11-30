@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BYB TEC | Tecnología & Audio</title>
+  <meta name="description" content="BYB TEC - Cargadores Apple 20W, AirPods Pro, AirPods Max, Parlante Go4 Pro y Combos imperdibles. Consultá y pedí directo por WhatsApp." />
+
+  <!-- Tipografía Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            display: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            byb: {
+              bg: '#F5F5F7',
+              card: '#FFFFFF',
+              text: '#1D1D1F',
+              muted: '#6E6E73',
+              accent: '#0071E3',
+              accentHover: '#0077ED',
+              border: '#E5E5EA',
+              darkBg: '#0B0B0D',
+              darkCard: '#161618',
+              darkElevated: '#1F1F23',
+              darkBorder: '#2C2C32',
+              darkMuted: '#98989D'
+            }
+          },
+          boxShadow: {
+            soft: '0 4px 24px -2px rgba(0, 0, 0, 0.05)',
+            hover: '0 16px 36px -6px rgba(0, 0, 0, 0.12)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .glass-nav {
+      background: rgba(245, 245, 247, 0.85);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+    }
+
+    .dark .glass-nav {
+      background: rgba(11, 11, 13, 0.85);
+    }
+
+    .card-item {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .card-item:hover {
+      transform: translateY(-5px);
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 14px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    .toast-anim {
+      animation: toastIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-byb-bg text-byb-text dark:bg-byb-darkBg dark:text-white transition-colors duration-300 selection:bg-byb-accent selection:text-white">
+
+  <!-- CONFIGURACIÓN OFICIAL Y TEMA -->
+  <script>
+    const BYB_CONFIG = {
+      brandName: "BYB TEC",
+      whatsappNumber: "5491167926416", // +54 9 11 6792-6416
+      whatsappDisplay: "+54 9 11 6792-6416"
+    };
+
+    (function applySavedTheme() {
+      try {
+        const saved = localStorage.getItem("byb_tec_theme");
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (saved === "dark" || (!saved && prefersDark)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (err) {
+        // Ignorar errores de almacenamiento restringido
+      }
+    })();
+  </script>
+
+  <!-- BARRA SUPERIOR FIJA (VISTA PÚBLICA PARA CLIENTES) -->
+  <header class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-byb-border/80 dark:border-byb-darkBorder/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Marca BYB TEC -->
+      <a href="#inicio" class="flex items-center gap-2 shrink-0 group">
+        <div class="w-9 h-9 rounded-xl bg-byb-text dark:bg-byb-accent text-white flex items-center justify-center shadow-sm group-hover:bg-byb-accent transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+          </svg>
+        </div>
+        <span class="font-bold text-lg sm:text-xl tracking-tight text-byb-text dark:text-white">
+          BYB <span class="text-byb-accent">TEC</span>
+        </span>
+      </a>
+
+      <!-- Enlaces rápidos en escritorio -->
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-byb-muted dark:text-byb-darkMuted" aria-label="Navegación principal">
+        <a href="#catalogo" onclick="selectCategory('all')" class="hover:text-byb-text dark:hover:text-white transition-colors">Todos</a>
+        <a href="#catalogo" onclick="selectCategory('audio')" class="hover:text-byb-text dark:hover:text-white transition-colors">Audio</a>
+        <a href="#catalogo" onclick="selectCategory('cargadores')" class="hover:text-byb-text dark:hover:text-white transition-colors">Cargadores</a>
+        <a href="#catalogo" onclick="selectCategory('combos')" class="hover:text-byb-text dark:hover:text-white transition-colors">Combos</a>
+      </nav>
+
+      <!-- Buscador en tiempo real (Escritorio) -->
+      <div class="hidden sm:flex items-center flex-1 max-w-xs relative">
+        <svg class="w-4 h-4 text-byb-muted dark:text-byb-darkMuted absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          id="search-desktop"
+          type="search"
+          oninput="setSearchQuery(this.value)"
+          placeholder="Buscar en BYB TEC..."
+          aria-label="Buscar productos"
+          class="w-full pl-9 pr-3 py-1.5 rounded-full bg-white dark:bg-byb-darkElevated border border-byb-border dark:border-byb-darkBorder text-sm text-byb-text dark:text-white placeholder:text-byb-muted dark:placeholder:text-byb-darkMuted focus:outline-none focus:border-byb-accent transition-colors"
+        />
+      </div>
+
+      <!-- Botones de acción para clientes: Tema, Carrito y Menú móvil -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Selector Tema Claro / Oscuro -->
+        <button
+          type="button"
+          onclick="toggleTheme()"
+          aria-label="Cambiar tema claro u oscuro"
+          title="Cambiar tema"
+          class="p-2 rounded-full bg-white dark:bg-byb-darkElevated border border-byb-border dark:border-byb-darkBorder text-byb-text dark:text-white hover:border-byb-accent/60 transition-all active:scale-95"
+        >
+          <!-- Sol (modo oscuro activo) -->
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <!-- Luna (modo claro activo) -->
+          <svg class="w-4 h-4 block dark:hidden text-byb-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Botón Carrito -->
+        <button
+          type="button"
+          onclick="toggleCartDrawer(true)"
+          aria-label="Abrir carrito de compras"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white dark:bg-byb-darkElevated border border-byb-border dark:border-byb-darkBorder hover:border-byb-accent/60 text-byb-text dark:text-white text-sm font-semibold transition-all active:scale-95"
+        >
+          <svg class="w-4 h-4 text-byb-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="hidden sm:inline">Carrito</span>
+          <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold rounded-full bg-byb-accent text-white">0</span>
+        </button>
+
+        <!-- Botón Menú Móvil -->
+        <button
+          type="button"
+          onclick="toggleMobileMenu()"
+          aria-label="Abrir menú"
+          class="lg:hidden p-2 rounded-xl bg-white dark:bg-byb-darkElevated border border-byb-border dark:border-byb-darkBorder text-byb-text dark:text-white"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Móvil -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white dark:bg-byb-darkCard border-b border-byb-border dark:border-byb-darkBorder px-4 pt-3 pb-4 space-y-2">
+      <div class="sm:hidden relative mb-2">
+        <svg class="w-4 h-4 text-byb-muted dark:text-byb-darkMuted absolute left-3.5 top-2.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          id="search-mobile"
+          type="search"
+          oninput="setSearchQuery(this.value)"
+          placeholder="Buscar productos..."
+          class="w-full pl-9 pr-3 py-2 rounded-full bg-byb-bg dark:bg-byb-darkElevated border border-byb-border dark:border-byb-darkBorder text-sm text-byb-text dark:text-white focus:outline-none focus:border-byb-accent"
+        />
+      </div>
+      <a href="#catalogo" onclick="selectCategory('all'); toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-medium text-byb-text dark:text-white hover:bg-byb-bg dark:hover:bg-byb-darkElevated">Todos los productos</a>
+      <a href="#catalogo" onclick="selectCategory('audio'); toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-medium text-byb-text dark:text-white hover:bg-byb-bg dark:hover:bg-byb-darkElevated">Audio</a>
+      <a href="#catalogo" onclick="selectCategory('cargadores'); toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-medium text-byb-text dark:text-white hover:bg-byb-bg dark:hover:bg-byb-darkElevated">Cargadores</a>
+      <a href="#catalogo" onclick="selectCategory('combos'); toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-medium text-byb-accent hover:bg-byb-bg dark:hover:bg-byb-darkElevated">Combos</a>
+    </div>
+  </header>
+
+  <!-- PRESENTACIÓN PRINCIPAL (HERO) -->
+  <section id="inicio" class="pt-28 pb-10 sm:pt-36 sm:pb-14 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="bg-white dark:bg-byb-darkCard rounded-[2rem] p-8 sm:p-12 lg:p-14 shadow-soft border border-white dark:border-byb-darkBorder relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-80 h-80 bg-byb-accent/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-sky-300/20 dark:bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-3xl mx-auto text-center">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-byb-bg dark:bg-byb-darkElevated border border-byb-border dark:border-byb-darkBorder text-xs font-semibold text-byb-text dark:text-white mb-5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            BYB TEC • Atención directa por WhatsApp
+          </span>
+
+          <h1 class="font-bold text-3xl sm:text-5xl lg:text-6xl tracking-tight text-byb-text dark:text-white leading-[1.1] mb-4">
+            Tecnología, carga rápida y sonido en <span class="text-byb-accent">BYB TEC</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-byb-muted dark:text-byb-darkMuted max-w-2xl mx-auto leading-relaxed mb-8">
+            Cargadores USB-C 20W, AirPods Pro, AirPods Max, Parlante Portátil Go4 Pro y combos armados para que elijas lo que necesitás y consultes al instante.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <a href="#catalogo" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-byb-accent hover:bg-byb-accentHover text-white font-semibold text-sm sm:text-base shadow-md shadow-byb-accent/20 transition-all active:scale-95">
+              Ver Catálogo
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <button
+              type="button"
+              onclick="openWhatsAppGeneral()"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm sm:text-base shadow-md shadow-emerald-600/20 transition-all active:scale-95"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+              </svg>
+              Consultar por WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO DE PRODUCTOS -->
+  <section id="catalogo" class="py-8 sm:py-14 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-byb-accent">Catálogo</span>
+          <h2 class="font-bold text-2xl sm:text-4xl text-byb-text dark:text-white tracking-tight mt-1">
+            Productos disponibles
+          </h2>
+        </div>
+
+        <!-- Filtros por categoría -->
+        <div id="category-filters" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filtrar por categoría">
+          <button type="button" data-cat="all" onclick="selectCategory('all')" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold transition-all bg-byb-text dark:bg-byb-accent text-white shadow-sm">
+            Todos
+          </button>
+          <button type="button" data-cat="audio" onclick="selectCategory('audio')" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold transition-all bg-white dark:bg-byb-darkCard text-byb-muted dark:text-byb-darkMuted hover:text-byb-text dark:hover:text-white border border-byb-border dark:border-byb-darkBorder">
+            Audio
+          </button>
+          <button type="button" data-cat="cargadores" onclick="selectCategory('cargadores')" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold transition-all bg-white dark:bg-byb-darkCard text-byb-muted dark:text-byb-darkMuted hover:text-byb-text dark:hover:text-white border border-byb-border dark:border-byb-darkBorder">
+            Cargadores
+          </button>
+          <button type="button" data-cat="combos" onclick="selectCategory('combos')" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold transition-all bg-white dark:bg-byb-darkCard text-byb-muted dark:text-byb-darkMuted hover:text-byb-text dark:hover:text-white border border-byb-border dark:border-byb-darkBorder">
+            Combos
+          </button>
+        </div>
+      </div>
+
+      <!-- Grilla de productos -->
+      <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Renderizado dinámico -->
+      </div>
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA (FOOTER) -->
+  <footer class="bg-white dark:bg-byb-darkCard border-t border-byb-border dark:border-byb-darkBorder mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-byb-border/70 dark:border-byb-darkBorder">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="font-bold text-lg tracking-tight text-byb-text dark:text-white">
+              BYB <span class="text-byb-accent">TEC</span>
+            </span>
+          </div>
+          <p class="text-sm text-byb-muted dark:text-byb-darkMuted max-w-md">
+            Consultá disponibilidad, medios de pago y coordiná tu entrega directamente por WhatsApp.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onclick="openWhatsAppGeneral()"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition-all active:scale-95 self-start md:self-auto"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          WhatsApp +54 9 11 6792-6416
+        </button>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-byb-muted dark:text-byb-darkMuted">
+        <p>© <span id="footer-year"></span> BYB TEC. Todos los derechos reservados.</p>
+        <p>Precios en pesos argentinos ($ ARS).</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DE DETALLES DE PRODUCTO -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="bg-white dark:bg-byb-darkCard rounded-[2rem] max-w-2xl w-full overflow-hidden shadow-2xl border border-byb-border dark:border-byb-darkBorder">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-byb-border dark:border-byb-darkBorder">
+        <span id="detail-category-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-byb-accent/10 text-byb-accent"></span>
+        <button type="button" onclick="closeDetailModal()" aria-label="Cerrar ventana de detalles" class="p-2 rounded-full bg-byb-bg dark:bg-byb-darkElevated hover:bg-byb-border dark:hover:bg-byb-darkBorder text-byb-text dark:text-white transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-center max-h-[82vh] overflow-y-auto">
+        <div id="detail-media" class="bg-byb-bg dark:bg-byb-darkElevated rounded-3xl p-5 flex items-center justify-center h-64 overflow-hidden"></div>
+
+        <div>
+          <h3 id="detail-title" class="font-bold text-xl sm:text-2xl text-byb-text dark:text-white leading-snug"></h3>
+          <p id="detail-subtitle" class="text-sm text-byb-muted dark:text-byb-darkMuted mt-1"></p>
+
+          <div class="mt-4 mb-5">
+            <span class="text-xs text-byb-muted dark:text-byb-darkMuted block">Precio</span>
+            <span id="detail-price" class="font-extrabold text-3xl text-byb-text dark:text-white"></span>
+          </div>
+
+          <div class="mb-6">
+            <p class="text-xs font-bold uppercase tracking-wider text-byb-muted dark:text-byb-darkMuted mb-2">Especificaciones</p>
+            <ul id="detail-specs" class="space-y-2 text-sm text-byb-text dark:text-white"></ul>
+          </div>
+
+          <div class="space-y-2.5">
+            <button
+              id="detail-add-cart-btn"
+              type="button"
+              class="w-full py-3 px-5 rounded-full bg-byb-accent hover:bg-byb-accentHover text-white font-semibold text-sm shadow-sm transition-all active:scale-95 flex items-center justify-center gap-2"
+            >
+              Agregar al carrito
+            </button>
+
+            <button
+              id="detail-whatsapp-btn"
+              type="button"
+              class="w-full py-3 px-5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition-all active:scale-95 flex items-center justify-center gap-2"
+            >
+              Consultar por WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARRITO LATERAL (DRAWER) -->
+  <div id="cart-backdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs hidden"></div>
+
+  <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white dark:bg-byb-darkCard shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col border-l border-byb-border dark:border-byb-darkBorder" aria-label="Carrito de compras">
+    <div class="px-6 py-5 border-b border-byb-border dark:border-byb-darkBorder flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <h2 class="font-bold text-xl text-byb-text dark:text-white">Tu Carrito</h2>
+        <span id="drawer-item-count" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-byb-bg dark:bg-byb-darkElevated text-byb-muted dark:text-byb-darkMuted">0 items</span>
+      </div>
+      <button type="button" onclick="toggleCartDrawer(false)" aria-label="Cerrar carrito" class="p-2 rounded-full bg-byb-bg dark:bg-byb-darkElevated hover:bg-byb-border dark:hover:bg-byb-darkBorder text-byb-text dark:text-white transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div id="cart-items-box" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Renderizado dinámico -->
+    </div>
+
+    <div id="cart-summary-footer" class="p-6 border-t border-byb-border dark:border-byb-darkBorder bg-byb-bg/60 dark:bg-byb-darkElevated/60 hidden">
+      <div class="flex items-center justify-between mb-5">
+        <span class="font-bold text-base text-byb-text dark:text-white">Total</span>
+        <span id="cart-total-amount" class="font-extrabold text-2xl text-byb-text dark:text-white">$0</span>
+      </div>
+      <button
+        type="button"
+        onclick="sendCartToWhatsApp()"
+        class="w-full py-3.5 px-6 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition-all active:scale-95 flex items-center justify-center gap-2"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+        </svg>
+        Enviar pedido por WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+  <button
+    type="button"
+    onclick="openWhatsAppGeneral()"
+    aria-label="Consultar por WhatsApp"
+    title="Consultar por WhatsApp (+54 9 11 6792-6416)"
+    class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-600/30 flex items-center justify-center transition-transform hover:scale-105 active:scale-95"
+  >
+    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+    </svg>
+  </button>
+
+  <!-- NOTIFICACIÓN TOAST -->
+  <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-5 py-3 rounded-full bg-byb-text dark:bg-byb-darkElevated text-white text-sm font-medium shadow-xl border border-white/10">
+    <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toast-text">Listo</span>
+  </div>
+
+  <!-- LÓGICA DE CATÁLOGO, DETALLES Y CARRITO -->
+  <script>
+    // Ilustraciones vectoriales limpias de respaldo (si img/... no existe o aún no se subió)
+    const FALLBACK_SVGS = {
+      charger20w: `
+        <svg viewBox="0 0 220 170" class="w-full h-full max-h-40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="110" cy="154" rx="42" ry="6" fill="#000" fill-opacity="0.09"/>
+          <rect x="92" y="18" width="7" height="28" rx="3.5" fill="#C7C7CC"/>
+          <rect x="121" y="18" width="7" height="28" rx="3.5" fill="#C7C7CC"/>
+          <rect x="82" y="44" width="56" height="20" rx="7" fill="#F8F8FA" stroke="#D1D1D6" stroke-width="1.4"/>
+          <rect x="72" y="58" width="76" height="88" rx="18" fill="#FFFFFF" stroke="#D1D1D6" stroke-width="1.5"/>
+          <text x="110" y="106" text-anchor="middle" fill="#6E6E73" font-size="13" font-weight="700">20W</text>
+          <rect x="99" y="116" width="22" height="5" rx="2.5" fill="#D1D1D6"/>
+        </svg>
+      `,
+      airpodsPro: `
+        <svg viewBox="0 0 220 170" class="w-full h-full max-h-40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="110" cy="154" rx="52" ry="6" fill="#000" fill-opacity="0.09"/>
+          <path d="M62 56C62 34 80 22 110 22C140 22 158 34 158 56V68H62V56Z" fill="#F9F9FB" stroke="#D1D1D6" stroke-width="1.4"/>
+          <rect x="82" y="52" width="10" height="36" rx="5" fill="#FFFFFF" stroke="#D1D1D6"/>
+          <ellipse cx="85" cy="52" rx="12" ry="10" fill="#FFFFFF" stroke="#D1D1D6"/>
+          <rect x="128" y="52" width="10" height="36" rx="5" fill="#FFFFFF" stroke="#D1D1D6"/>
+          <ellipse cx="135" cy="52" rx="12" ry="10" fill="#FFFFFF" stroke="#D1D1D6"/>
+          <rect x="60" y="68" width="100" height="78" rx="22" fill="#FFFFFF" stroke="#D1D1D6" stroke-width="1.5"/>
+          <circle cx="110" cy="96" r="3" fill="#22C55E"/>
+        </svg>
+      `,
+      comboChargerCable: `
+        <svg viewBox="0 0 240 170" class="w-full h-full max-h-40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="120" cy="154" rx="76" ry="6" fill="#000" fill-opacity="0.09"/>
+          <rect x="52" y="28" width="6" height="22" rx="3" fill="#C7C7CC"/>
+          <rect x="74" y="28" width="6" height="22" rx="3" fill="#C7C7CC"/>
+          <rect x="38" y="56" width="56" height="84" rx="14" fill="#FFFFFF" stroke="#D1D1D6" stroke-width="1.5"/>
+          <text x="66" y="102" text-anchor="middle" fill="#6E6E73" font-size="11" font-weight="700">20W</text>
+          <circle cx="116" cy="98" r="11" fill="#0071E3"/>
+          <path d="M116 93V103M111 98H121" stroke="#FFF" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M156 72V126C156 138 172 138 172 126V72" stroke="#D1D1D6" stroke-width="6" stroke-linecap="round"/>
+          <rect x="150" y="38" width="12" height="24" rx="3" fill="#FFFFFF" stroke="#D1D1D6"/>
+          <rect x="166" y="38" width="12" height="24" rx="3" fill="#FFFFFF" stroke="#D1D1D6"/>
+        </svg>
+      `,
+      comboAirpodsCharger: `
+        <svg viewBox="0 0 240 170" class="w-full h-full max-h-40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="120" cy="154" rx="82" ry="6" fill="#000" fill-opacity="0.09"/>
+          <path d="M36 62C36 44 48 34 74 34C100 34 112 44 112 62V72H36V62Z" fill="#F9F9FB" stroke="#D1D1D6" stroke-width="1.4"/>
+          <rect x="34" y="72" width="80" height="70" rx="18" fill="#FFFFFF" stroke="#D1D1D6" stroke-width="1.5"/>
+          <circle cx="130" cy="100" r="11" fill="#0071E3"/>
+          <path d="M130 95V105M125 100H135" stroke="#FFF" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="158" y="28" width="6" height="22" rx="3" fill="#C7C7CC"/>
+          <rect x="180" y="28" width="6" height="22" rx="3" fill="#C7C7CC"/>
+          <rect x="148" y="56" width="54" height="84" rx="14" fill="#FFFFFF" stroke="#D1D1D6" stroke-width="1.5"/>
+          <text x="175" y="102" text-anchor="middle" fill="#6E6E73" font-size="11" font-weight="700">20W</text>
+        </svg>
+      `,
+      airpodsMax: `
+        <svg viewBox="0 0 220 170" class="w-full h-full max-h-40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="110" cy="156" rx="50" ry="6" fill="#000" fill-opacity="0.09"/>
+          <path d="M62 86V68C62 38 84 20 110 20C136 20 158 38 158 68V86" stroke="#C7C7CC" stroke-width="9" stroke-linecap="round"/>
+          <rect x="46" y="86" width="28" height="58" rx="14" fill="#E5E5EA" stroke="#AEAEB2" stroke-width="1.3"/>
+          <rect x="146" y="86" width="28" height="58" rx="14" fill="#E5E5EA" stroke="#AEAEB2" stroke-width="1.3"/>
+        </svg>
+      `,
+      go4Pro: `
+        <svg viewBox="0 0 220 170" class="w-full h-full max-h-40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="106" cy="155" rx="56" ry="6" fill="#000" fill-opacity="0.14"/>
+          <path d="M154 58C168 38 186 40 189 54C192 68 174 80 158 76" stroke="#3F3F46" stroke-width="6.5" stroke-linecap="round"/>
+          <rect x="44" y="52" width="118" height="94" rx="22" fill="#18181B" stroke="#3F3F46" stroke-width="1.5"/>
+          <rect x="52" y="60" width="102" height="78" rx="16" fill="#27272A"/>
+          <text x="103" y="103" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">Go4 Pro</text>
+          <circle cx="103" cy="122" r="2.8" fill="#0071E3"/>
+        </svg>
+      `
+    };
+
+    // Los 6 productos de BYB TEC con precios exactos y rutas opcionales en img/
+    const PRODUCTS = [
+      {
+        id: "cargador-20w",
+        name: "Cargador Apple USB-C 20W Power Adapter",
+        subtitle: "Carga rápida, segura y eficiente",
+        price: 35000,
+        category: "cargadores",
+        categoryLabel: "Cargadores",
+        imagePath: "img/1000285943.jpg",
+        svgKey: "charger20w",
+        specs: [
+          "Potencia de carga rápida hasta 20W",
+          "Conector USB-C",
+          "Carga segura y eficiente",
+          "Calidad Apple"
+        ]
+      },
+      {
+        id: "airpods-pro-2",
+        name: "AirPods Pro (2nd generación)",
+        subtitle: "Sonido increíble, en cada detalle",
+        price: 65000,
+        category: "audio",
+        categoryLabel: "Audio",
+        imagePath: "img/1000285942.jpg",
+        svgKey: "airpodsPro",
+        specs: [
+          "Cancelación Activa de Ruido",
+          "Modo Ambiente y sonido envolvente",
+          "Hasta 30 hs. de batería con estuche",
+          "Calidad Apple"
+        ]
+      },
+      {
+        id: "combo-20w-cable",
+        name: "Combo Apple: Cargador 20W + Cable USB-C a Lightning",
+        subtitle: "Todo lo que necesitás, en un solo pack",
+        price: 55000,
+        category: "combos",
+        categoryLabel: "Combos",
+        imagePath: "img/1000285941.jpg",
+        svgKey: "comboChargerCable",
+        specs: [
+          "Incluye Cargador USB-C 20W + Cable USB-C a Lightning (1m)",
+          "Carga rápida hasta 20W",
+          "Seguro y confiable",
+          "Calidad Apple"
+        ]
+      },
+      {
+        id: "combo-airpods-20w",
+        name: "Combo Imperdible: AirPods Pro (2nd gen) + Adaptador Apple 20W",
+        subtitle: "Todo lo que necesitás, en un solo combo",
+        price: 90000,
+        category: "combos",
+        categoryLabel: "Combos",
+        imagePath: "img/1000285940.jpg",
+        svgKey: "comboAirpodsCharger",
+        specs: [
+          "Incluye AirPods Pro (2nd generación) + Adaptador Apple 20W",
+          "Cancelación de Ruido y sonido envolvente",
+          "Hasta 30 hs. de batería",
+          "Calidad Apple"
+        ]
+      },
+      {
+        id: "airpods-max",
+        name: "AirPods Max",
+        subtitle: "Sonido envolvente, en cada detalle",
+        price: 85000,
+        category: "audio",
+        categoryLabel: "Audio",
+        imagePath: "img/1000285925.jpg",
+        svgKey: "airpodsMax",
+        specs: [
+          "Cancelación Activa de Ruido",
+          "Modo Ambiente y audio de alta calidad",
+          "Hasta 20 hs. de batería",
+          "Calidad Apple"
+        ]
+      },
+      {
+        id: "go4-pro",
+        name: "Parlante Portátil Inalámbrico Go4 Pro",
+        subtitle: "Sonido potente y portátil a todos lados",
+        price: 60000,
+        category: "audio",
+        categoryLabel: "Audio",
+        imagePath: "img/1000285960.jpg",
+        svgKey: "go4Pro",
+        specs: [
+          "Sonido potente y conexión Bluetooth V5.3",
+          "Resistente al agua y hasta 5 hs. de batería",
+          "Entradas USB, Tipo C y tarjeta SD",
+          "Controles fáciles y diseño compacto con correa"
+        ]
+      }
+    ];
+
+    // Estado de la aplicación del cliente
+    let activeCategory = "all";
+    let searchQuery = "";
+    let cartItems = [];
+
+    try {
+      const savedCart = localStorage.getItem("byb_tec_cart_v1");
+      if (savedCart) cartItems = JSON.parse(savedCart);
+    } catch (err) {
+      cartItems = [];
+    }
+
+    // Formato de pesos argentinos ($35.000)
+    function formatARS(value) {
+      return "$" + Number(value).toLocaleString("es-AR");
+    }
+
+    // Renderiza imagen desde img/ con respaldo SVG automático si el archivo no existe
+    function buildProductVisualMarkup(product, extraImgClass = "w-full h-44 object-contain rounded-xl") {
+      const fallbackId = "svg-fallback-" + product.id + "-" + Math.random().toString(36).slice(2, 7);
+      return `
+        <img
+          src="${product.imagePath}"
+          alt="${product.name}"
+          class="${extraImgClass}"
+          onload="var fb = document.getElementById('${fallbackId}'); if (fb) fb.style.display='none';"
+          onerror="this.style.display='none'; var fb = document.getElementById('${fallbackId}'); if (fb) fb.style.display='flex';"
+        />
+        <div id="${fallbackId}" class="w-full h-44 flex items-center justify-center">
+          ${FALLBACK_SVGS[product.svgKey] || ""}
+        </div>
+      `;
+    }
+
+    // Renderiza las tarjetas de productos según categoría y búsqueda
+    function renderCatalog() {
+      const grid = document.getElementById("products-grid");
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = PRODUCTS.filter(item => {
+        const matchCat = activeCategory === "all" || item.category === activeCategory;
+        const matchText =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.subtitle.toLowerCase().includes(q) ||
+          item.categoryLabel.toLowerCase().includes(q) ||
+          item.specs.some(s => s.toLowerCase().includes(q));
+        return matchCat && matchText;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white dark:bg-byb-darkCard rounded-3xl p-10 text-center border border-byb-border dark:border-byb-darkBorder">
+            <p class="font-bold text-lg text-byb-text dark:text-white">No se encontraron productos</p>
+            <p class="text-sm text-byb-muted dark:text-byb-darkMuted mt-1">Probá buscando con otra palabra o limpiá los filtros.</p>
+            <button type="button" onclick="resetCatalogFilters()" class="mt-4 px-5 py-2.5 rounded-full bg-byb-accent text-white text-sm font-semibold hover:bg-byb-accentHover transition-colors">
+              Mostrar todos
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(product => `
+        <article class="card-item bg-white dark:bg-byb-darkCard rounded-[1.75rem] p-5 sm:p-6 shadow-soft hover:shadow-hover border border-white dark:border-byb-darkBorder flex flex-col justify-between">
+          <div>
+            <div class="relative bg-byb-bg dark:bg-byb-darkElevated rounded-2xl p-4 mb-4 flex items-center justify-center min-h-[188px] overflow-hidden">
+              <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/90 dark:bg-byb-darkCard/90 text-byb-text dark:text-white border border-byb-border/70 dark:border-byb-darkBorder">
+                ${product.categoryLabel}
+              </span>
+              ${buildProductVisualMarkup(product)}
+            </div>
+
+            <h3 class="font-bold text-lg sm:text-xl text-byb-text dark:text-white leading-snug">
+              ${product.name}
+            </h3>
+            <p class="text-sm text-byb-muted dark:text-byb-darkMuted mt-1">
+              ${product.subtitle}
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-byb-border/70 dark:border-byb-darkBorder">
+            <div class="flex items-baseline justify-between mb-4">
+              <span class="text-xs text-byb-muted dark:text-byb-darkMuted">Precio</span>
+              <span class="font-extrabold text-2xl text-byb-text dark:text-white tracking-tight">
+                ${formatARS(product.price)}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onclick="openDetailModal('${product.id}')"
+                class="px-3.5 py-2.5 rounded-full bg-byb-bg dark:bg-byb-darkElevated hover:bg-byb-border/70 dark:hover:bg-byb-darkBorder text-byb-text dark:text-white text-xs sm:text-sm font-semibold transition-colors"
+              >
+                Ver Detalles
+              </button>
+              <button
+                type="button"
+                onclick="addToCart('${product.id}')"
+                class="px-3.5 py-2.5 rounded-full bg-byb-accent hover:bg-byb-accentHover text-white text-xs sm:text-sm font-semibold shadow-sm transition-all active:scale-95"
+              >
+                Agregar al carrito
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onclick="consultProductWhatsApp('${product.id}')"
+              class="mt-2 w-full px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-all active:scale-95 flex items-center justify-center gap-1.5"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+              </svg>
+              Consultar por WhatsApp
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // Selección de categoría
+    function selectCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.className = active
+          ? "cat-btn px-4 py-2 rounded-full text-sm font-semibold transition-all bg-byb-text dark:bg-byb-accent text-white shadow-sm"
+          : "cat-btn px-4 py-2 rounded-full text-sm font-semibold transition-all bg-white dark:bg-byb-darkCard text-byb-muted dark:text-byb-darkMuted hover:text-byb-text dark:hover:text-white border border-byb-border dark:border-byb-darkBorder";
+      });
+      renderCatalog();
+    }
+
+    // Búsqueda sincronizada entre escritorio y móvil
+    function setSearchQuery(val) {
+      searchQuery = val;
+      const d = document.getElementById("search-desktop");
+      const m = document.getElementById("search-mobile");
+      if (d && d.value !== val) d.value = val;
+      if (m && m.value !== val) m.value = val;
+      renderCatalog();
+    }
+
+    function resetCatalogFilters() {
+      setSearchQuery("");
+      selectCategory("all");
+    }
+
+    // Modal de detalles del producto
+    function openDetailModal(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      document.getElementById("detail-category-badge").textContent = product.categoryLabel;
+      document.getElementById("detail-media").innerHTML = buildProductVisualMarkup(product, "w-full h-52 object-contain rounded-2xl");
+      document.getElementById("detail-title").textContent = product.name;
+      document.getElementById("detail-subtitle").textContent = product.subtitle;
+      document.getElementById("detail-price").textContent = formatARS(product.price);
+
+      document.getElementById("detail-specs").innerHTML = product.specs.map(spec => `
+        <li class="flex items-start gap-2">
+          <span class="w-2 h-2 rounded-full bg-byb-accent mt-2 shrink-0"></span>
+          <span>${spec}</span>
+        </li>
+      `).join("");
+
+      document.getElementById("detail-add-cart-btn").onclick = () => {
+        addToCart(product.id);
+        closeDetailModal();
+      };
+
+      document.getElementById("detail-whatsapp-btn").onclick = () => {
+        consultProductWhatsApp(product.id);
+      };
+
+      const modal = document.getElementById("detail-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById("detail-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    // Carrito de compras
+    function persistCart() {
+      try {
+        localStorage.setItem("byb_tec_cart_v1", JSON.stringify(cartItems));
+      } catch (err) {
+        // Ignorar errores de almacenamiento restringido
+      }
+    }
+
+    function addToCart(productId) {
+      const found = cartItems.find(entry => entry.id === productId);
+      if (found) {
+        found.qty += 1;
+      } else {
+        cartItems.push({ id: productId, qty: 1 });
+      }
+      persistCart();
+      renderCartDrawer();
+
+      const product = PRODUCTS.find(p => p.id === productId);
+      showToast(`Agregaste "${product ? product.name : "Producto"}" al carrito`);
+    }
+
+    function changeCartQty(productId, delta) {
+      const idx = cartItems.findIndex(entry => entry.id === productId);
+      if (idx === -1) return;
+      cartItems[idx].qty += delta;
+      if (cartItems[idx].qty <= 0) {
+        cartItems.splice(idx, 1);
+      }
+      persistCart();
+      renderCartDrawer();
+    }
+
+    function removeCartItem(productId) {
+      cartItems = cartItems.filter(entry => entry.id !== productId);
+      persistCart();
+      renderCartDrawer();
+    }
+
+    function renderCartDrawer() {
+      const totalCount = cartItems.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cart-badge").textContent = totalCount;
+      document.getElementById("drawer-item-count").textContent = `${totalCount} ${totalCount === 1 ? "item" : "items"}`;
+
+      const container = document.getElementById("cart-items-box");
+      const footer = document.getElementById("cart-summary-footer");
+
+      if (cartItems.length === 0) {
+        footer.classList.add("hidden");
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <p class="font-bold text-base text-byb-text dark:text-white">Tu carrito está vacío</p>
+            <p class="text-sm text-byb-muted dark:text-byb-darkMuted mt-1">Agregá productos desde el catálogo para armar tu pedido.</p>
+          </div>
+        `;
+        return;
+      }
+
+      let total = 0;
+      container.innerHTML = cartItems.map(item => {
+        const product = PRODUCTS.find(p => p.id === item.id);
+        if (!product) return "";
+        const lineTotal = product.price * item.qty;
+        total += lineTotal;
+
+        return `
+          <div class="flex gap-3 p-3.5 rounded-2xl bg-byb-bg/80 dark:bg-byb-darkElevated border border-byb-border/70 dark:border-byb-darkBorder">
+            <div class="w-16 h-16 rounded-xl bg-white dark:bg-byb-darkCard p-1 flex items-center justify-center shrink-0 overflow-hidden">
+              <img src="${product.imagePath}" alt="${product.name}" class="w-full h-full object-contain" onerror="this.style.display='none'" />
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="font-bold text-sm text-byb-text dark:text-white leading-snug line-clamp-2">${product.name}</h4>
+                <button type="button" onclick="removeCartItem('${product.id}')" aria-label="Quitar producto" class="text-byb-muted dark:text-byb-darkMuted hover:text-red-500 p-0.5">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                  </svg>
+                </button>
+              </div>
+              <p class="text-xs font-semibold text-byb-accent mt-0.5">${formatARS(product.price)} c/u</p>
+
+              <div class="flex items-center justify-between mt-2.5">
+                <div class="inline-flex items-center bg-white dark:bg-byb-darkCard rounded-full border border-byb-border dark:border-byb-darkBorder p-0.5">
+                  <button type="button" onclick="changeCartQty('${product.id}', -1)" aria-label="Restar unidad" class="w-7 h-7 rounded-full flex items-center justify-center font-bold text-byb-text dark:text-white hover:bg-byb-bg dark:hover:bg-byb-darkElevated">−</button>
+                  <span class="px-2.5 text-xs font-bold text-byb-text dark:text-white">${item.qty}</span>
+                  <button type="button" onclick="changeCartQty('${product.id}', 1)" aria-label="Sumar unidad" class="w-7 h-7 rounded-full flex items-center justify-center font-bold text-byb-text dark:text-white hover:bg-byb-bg dark:hover:bg-byb-darkElevated">+</button>
+                </div>
+                <span class="font-bold text-sm text-byb-text dark:text-white">${formatARS(lineTotal)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("cart-total-amount").textContent = formatARS(total);
+      footer.classList.remove("hidden");
+    }
+
+    function toggleCartDrawer(open) {
+      const backdrop = document.getElementById("cart-backdrop");
+      const drawer = document.getElementById("cart-drawer");
+
+      if (open) {
+        backdrop.classList.remove("hidden");
+        requestAnimationFrame(() => {
+          drawer.classList.remove("translate-x-full");
+        });
+        document.body.style.overflow = "hidden";
+      } else {
+        drawer.classList.add("translate-x-full");
+        setTimeout(() => {
+          backdrop.classList.add("hidden");
+        }, 280);
+        document.body.style.overflow = "";
+      }
+    }
+
+    // Integración oficial con WhatsApp (+54 9 11 6792-6416)
+    function buildWhatsAppURL(messageText) {
+      return `https://wa.me/${BYB_CONFIG.whatsappNumber}?text=${encodeURIComponent(messageText)}`;
+    }
+
+    function openWhatsAppGeneral() {
+      const msg = `¡Hola *${BYB_CONFIG.brandName}*! 👋 Quiero hacer una consulta sobre los productos.`;
+      window.open(buildWhatsAppURL(msg), "_blank", "noopener,noreferrer");
+    }
+
+    function consultProductWhatsApp(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+      const msg = `¡Hola *${BYB_CONFIG.brandName}*! 👋 Quiero consultar por:\n• *${product.name}* (${formatARS(product.price)})\n¿Tienen stock disponible?`;
+      window.open(buildWhatsAppURL(msg), "_blank", "noopener,noreferrer");
+    }
+
+    function sendCartToWhatsApp() {
+      if (cartItems.length === 0) return;
+
+      let total = 0;
+      const lines = [
+        `¡Hola *${BYB_CONFIG.brandName}*! 👋 Quiero hacer este pedido:`,
+        ""
+      ];
+
+      cartItems.forEach(entry => {
+        const product = PRODUCTS.find(p => p.id === entry.id);
+        if (product) {
+          const subtotal = product.price * entry.qty;
+          total += subtotal;
+          lines.push(`• ${entry.qty}x *${product.name}* — ${formatARS(subtotal)}`);
+        }
+      });
+
+      lines.push("");
+      lines.push(`*Total:* ${formatARS(total)}`);
+      lines.push("");
+      lines.push("¿Me confirmás disponibilidad y coordinamos?");
+
+      window.open(buildWhatsAppURL(lines.join("\n")), "_blank", "noopener,noreferrer");
+    }
+
+    // Utilidades de tema, menú y notificaciones
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle("dark");
+      try {
+        localStorage.setItem("byb_tec_theme", isDark ? "dark" : "light");
+      } catch (err) {
+        // Ignorar errores de almacenamiento restringido
+      }
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    }
+
+    let toastTimer = null;
+    function showToast(text) {
+      const box = document.getElementById("toast-box");
+      document.getElementById("toast-text").textContent = text;
+      box.classList.remove("hidden");
+      box.classList.add("flex", "toast-anim");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add("hidden");
+        box.classList.remove("flex", "toast-anim");
+      }, 2500);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeDetailModal();
+        toggleCartDrawer(false);
+      }
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const yearEl = document.getElementById("footer-year");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+      renderCatalog();
+      renderCartDrawer();
+    });
+  </script>
+</body>
+</html>
